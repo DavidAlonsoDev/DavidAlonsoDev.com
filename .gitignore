@@ -17,3 +17,6 @@ npm-debug.log*
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# configuración local de Claude Code
+.claude/
