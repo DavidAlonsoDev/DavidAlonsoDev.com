@@ -27,10 +27,7 @@ const other =
 
 <header class="header">
   <div class="container inner">
-    <a href={home} class="logo" aria-label={t.home}>
-      <span class="logo-mark">DA</span>
-      <span class="logo-text">{SITE.name}</span>
-    </a>
+    <a href={home} class="logo">{SITE.name}</a>
 
     <nav aria-label={t.mainNav}>
       <ul>
@@ -91,14 +88,8 @@ const other =
   }
   .inner { display: flex; align-items: center; gap: 1.5rem; height: 64px; }
 
-  .logo { display: flex; align-items: center; gap: 0.6rem; color: var(--text); font-weight: 700; }
+  .logo { color: var(--text); font-weight: 700; white-space: nowrap; }
   .logo:hover { text-decoration: none; }
-  .logo-mark {
-    display: grid; place-items: center;
-    width: 34px; height: 34px; border-radius: 9px;
-    background: var(--accent); color: var(--on-accent);
-    font-size: 0.85rem; letter-spacing: 0.02em;
-  }
 
   nav { margin-left: auto; }
   nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
@@ -123,11 +114,16 @@ const other =
   :global([data-theme='dark']) .icon-moon { display: block; }
 
   @media (max-width: 720px) {
-    .logo-text { display: none; }
     nav ul { gap: 0.9rem; }
     nav a { font-size: 0.88rem; }
   }
-  @media (max-width: 420px) {
+  /* En móvil no cabe el nombre junto al menú */
+  @media (max-width: 620px) {
+    .logo { display: none; }
+    nav { margin-left: 0; }
+    .controls { margin-left: auto; }
+  }
+  @media (max-width: 480px) {
     nav li:nth-child(3) { display: none; }
     .inner { gap: 0.75rem; }
     nav ul { gap: 0.75rem; }
