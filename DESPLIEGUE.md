@@ -35,24 +35,23 @@ git remote add origin https://github.com/TU_USUARIO/davidalonsodev.com.git
 git push -u origin main
 ```
 
-## 3. Conectar con Cloudflare Pages
+## 3. Conectar con Cloudflare Workers
 
-1. Entra en el panel de Cloudflare → **Workers y Pages** → **Crear** → pestaña **Pages** → **Conectar a Git**.
+Cloudflare publica la web como un *Worker* de archivos estáticos (gratis). La configuración está en `wrangler.jsonc`: qué carpeta se publica (`dist`) y qué página se muestra cuando una dirección no existe.
+
+1. Entra en el panel de Cloudflare → **Workers y Pages** → **Crear** y elige importar un repositorio de Git.
 2. Autoriza a Cloudflare a acceder a GitHub y elige el repositorio.
-3. Configuración de compilación:
-   - **Framework preset:** Astro
+3. Configuración:
+   - **Nombre del proyecto:** `davidalonsodev-com` (tiene que coincidir con `name` en `wrangler.jsonc`)
    - **Comando de compilación:** `npm run build`
-   - **Directorio de salida:** `dist`
-   - **Variables de entorno:** `NODE_VERSION` = `24`
-4. Pulsa **Guardar e implementar**. En un minuto tendrás la web en una dirección tipo `davidalonsodev.pages.dev`.
+   - **Comando de implementación:** `npx wrangler deploy`
+4. Guarda e implementa. Tendrás la web en una dirección que termina en `.workers.dev`.
 
 A partir de aquí, **cada `git push` a `main` publica una versión nueva** automáticamente.
 
-> Si Cloudflare te sugiere crear un *Worker* en vez de un proyecto de *Pages*, también sirve: los ajustes de compilación son los mismos (`npm run build` y `dist`).
-
 ## 4. Conectar tu dominio
 
-1. En el proyecto de Pages → **Dominios personalizados** → **Configurar un dominio personalizado**.
+1. En el Worker → **Configuración** → **Dominios y rutas** → **Agregar** → **Dominio personalizado**.
 2. Añade `www.davidalonsodev.com`. Como el dominio ya está en Cloudflare, el DNS se configura solo.
 3. Añade también `davidalonsodev.com` (sin `www`).
 
@@ -79,7 +78,7 @@ Si quieres **responder** desde esa dirección, en Gmail puedes configurar "Envia
 
 ## 6. Analítica (opcional)
 
-En el proyecto de Pages → **Métricas** → activa **Web Analytics**. Es gratis, no usa cookies y no necesitas banner de cookies.
+En el panel de Cloudflare → **Web Analytics**, añade tu dominio. Es gratis, no usa cookies y no necesitas banner de cookies.
 
 ---
 

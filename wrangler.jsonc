@@ -1,0 +1,11 @@
+{
+  // Configuración del despliegue en Cloudflare (Workers con archivos estáticos).
+  // «name» tiene que coincidir con el nombre del proyecto en el panel de Cloudflare.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "davidalonsodev-com",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
