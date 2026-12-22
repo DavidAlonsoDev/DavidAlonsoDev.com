@@ -4,6 +4,6 @@ import sitemap from '@astrojs/sitemap';
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
-  site: 'https://www.davidalonsodev.com',
+  site: 'https://davidalonsodev.com',
   integrations: [sitemap()],
 });

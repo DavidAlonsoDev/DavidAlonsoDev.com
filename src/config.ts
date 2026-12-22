@@ -7,7 +7,7 @@
 export const SITE = {
   name: 'David Alonso',
   role: 'Desarrollador Full Stack',
-  url: 'https://www.davidalonsodev.com',
+  url: 'https://davidalonsodev.com',
   description:
     'Portfolio de David Alonso, desarrollador full stack. Proyectos, tecnologías y contacto.',
   lang: 'es',

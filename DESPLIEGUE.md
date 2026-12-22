@@ -1,6 +1,6 @@
 # Guía de despliegue
 
-Pasos para publicar el portfolio en `www.davidalonsodev.com` con Cloudflare, y configurar el email.
+Pasos para publicar el portfolio en `davidalonsodev.com` con Cloudflare, y configurar el email.
 
 ---
 
@@ -52,15 +52,15 @@ A partir de aquí, **cada `git push` a `main` publica una versión nueva** autom
 ## 4. Conectar tu dominio
 
 1. En el Worker → **Configuración** → **Dominios y rutas** → **Agregar** → **Dominio personalizado**.
-2. Añade `www.davidalonsodev.com`. Como el dominio ya está en Cloudflare, el DNS se configura solo.
-3. Añade también `davidalonsodev.com` (sin `www`).
+2. Añade `davidalonsodev.com`. Como el dominio ya está en Cloudflare, el DNS se configura solo.
+3. Añade también `www.davidalonsodev.com`.
 
 ### Que ambas direcciones lleven a la misma web
 
-Lo ideal es que `davidalonsodev.com` redirija a `www.davidalonsodev.com`:
+La dirección principal es `davidalonsodev.com`; la versión con `www` redirige a ella:
 
 1. En el panel del dominio → **Reglas** → **Reglas de redireccionamiento** → **Crear regla**.
-2. Usa la plantilla **"Redirect from root to WWW"** (o crea una: si el nombre de host es `davidalonsodev.com`, redirigir a `https://www.davidalonsodev.com${http.request.uri.path}` con código 301).
+2. Usa la plantilla **"Redirect from WWW to root"** con sus valores (`https://www.*` → `https://${1}`, código 301) y marca **Preserve query string**.
 
 ### HTTPS
 
@@ -74,7 +74,7 @@ Para recibir en tu Gmail los correos enviados a `contacto@davidalonsodev.com`:
 2. Crea la dirección `contacto` y como destino tu email personal. Tendrás que verificarlo desde el enlace que te llega.
 3. Cloudflare añade los registros DNS necesarios automáticamente.
 
-Si quieres **responder** desde esa dirección, en Gmail puedes configurar "Enviar como" usando un servicio SMTP (por ejemplo, el de Gmail con una contraseña de aplicación). Es opcional; para empezar, recibir es suficiente.
+Esto solo sirve para **recibir**. Para enviar como `contacto@davidalonsodev.com` necesitas un servicio de correo con SPF o DKIM configurado para el dominio.
 
 ## 6. Analítica (opcional)
 

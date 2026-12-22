@@ -5,7 +5,7 @@ tech: [Astro, TypeScript, CSS, Cloudflare Workers]
 status: En desarrollo
 date: 2026-12-21
 repo: https://github.com/DavidAlonsoDev/DavidAlonsoDev.com
-demo: https://www.davidalonsodev.com
+demo: https://davidalonsodev.com
 featured: true
 ---
 
