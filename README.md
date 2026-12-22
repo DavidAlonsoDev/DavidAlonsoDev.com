@@ -32,7 +32,3 @@ npm run preview  # previsualizar la versión generada
 4. `git push`: Cloudflare publica la nueva versión sola.
 
 La página del proyecto queda en `/proyectos/app-gastos/`.
-
-## Despliegue
-
-Ver [DESPLIEGUE.md](DESPLIEGUE.md).
