@@ -1,0 +1,161 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProjectCard from './ProjectCard.astro';
+import { SITE, HERO, ABOUT, SKILLS, CONTACT, CV } from '../config';
+import { HOME, UI, getProjects, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const hero = HERO[lang];
+const cv = CV[lang];
+
+// Foto de la portada: guarda tu imagen como src/assets/foto.jpg (o .png, .webp…).
+// Si no existe, la portada se muestra sin foto.
+const photos = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/foto.{jpg,jpeg,png,webp,avif}',
+  { eager: true },
+);
+const photo = Object.values(photos)[0]?.default;
+
+const projects = await getProjects(lang);
+---
+
+<Base lang={lang} alternates={HOME}>
+  <!-- Portada -->
+  <section class="hero">
+    <div class:list={['container', { 'with-photo': photo }]}>
+      <div>
+        <p class="eyebrow">{hero.greeting} 👋</p>
+        <h1>{hero.headline}</h1>
+        <p class="intro muted">{hero.intro}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">{t.viewProjects}</a>
+          <a class="btn" href="#contact">{t.getInTouch}</a>
+          {cv.href && <a class="btn" href={cv.href} download>{cv.label}</a>}
+        </div>
+      </div>
+      {photo && (
+        <Image
+          class="photo"
+          src={photo}
+          alt={`${t.photoAlt} ${SITE.name}`}
+          width={640}
+          height={640}
+          fit="cover"
+          loading="eager"
+          fetchpriority="high"
+        />
+      )}
+    </div>
+  </section>
+
+  <!-- Proyectos -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="section-title">{t.projects}</h2>
+      <div class="grid">
+        {projects.map((p) => <ProjectCard lang={lang} project={p} />)}
+        {projects.length < 3 && (
+          <div class="card-soon">
+            <p class="soon-title">{t.soonTitle}</p>
+            <p class="muted">{t.soonText}</p>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre mí -->
+  <section id="about" class="section">
+    <div class="container about">
+      <h2 class="section-title">{t.about}</h2>
+      {ABOUT[lang].map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+
+  <!-- Tecnologías -->
+  <section id="skills" class="section">
+    <div class="container">
+      <h2 class="section-title">{t.skills}</h2>
+      <div class="skills">
+        {SKILLS.map((s) => (
+          <div class="skill-group">
+            <h3>{s.group[lang]}</h3>
+            <ul class="tags">{s.items.map((i) => <li class="tag">{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contact" class="section">
+    <div class="container narrow center">
+      <h2 class="section-title">{t.contact}</h2>
+      <p class="muted">{t.contactText}</p>
+      <a class="email" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+      <div class="actions center">
+        <a class="btn" href={CONTACT.github} target="_blank" rel="me noopener">GitHub</a>
+        <a class="btn" href={CONTACT.linkedin} target="_blank" rel="me noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(4.5rem, 12vw, 8rem) clamp(3.5rem, 8vw, 6rem); }
+  .eyebrow { font-family: var(--mono); color: var(--accent-text); font-size: 0.95rem; margin-bottom: 1rem; }
+  h1 { font-size: clamp(2.3rem, 6vw, 3.9rem); max-width: 16ch; margin-bottom: 1.25rem; }
+  .intro { font-size: clamp(1.05rem, 2vw, 1.2rem); max-width: 58ch; }
+  .with-photo { display: grid; grid-template-columns: 1fr minmax(220px, 320px); gap: 3rem; align-items: center; }
+  .photo {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  @media (max-width: 760px) {
+    .with-photo { grid-template-columns: 1fr; gap: 2rem; }
+    .photo { width: 160px; order: -1; }
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+  .card-soon {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 1.5rem; border: 1.5px dashed var(--border); border-radius: var(--radius);
+    min-height: 200px;
+  }
+  .card-soon p { margin: 0; }
+  .soon-title { font-weight: 700; margin-bottom: 0.4rem !important; }
+
+  .narrow { max-width: 720px; }
+  .about p { max-width: 68ch; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+  .skill-group {
+    padding: 1.25rem 1.35rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .skill-group h3 { font-size: 1rem; margin-bottom: 0.85rem; }
+
+  .center { text-align: center; justify-content: center; margin-inline: auto; }
+  .center .section-title::before { display: none; }
+  .email {
+    display: inline-block;
+    font-size: clamp(1.2rem, 3.5vw, 1.7rem);
+    font-weight: 700;
+    margin-top: 0.5rem;
+    word-break: break-all;
+  }
+</style>

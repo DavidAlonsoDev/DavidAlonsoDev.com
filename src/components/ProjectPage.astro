@@ -1,34 +1,37 @@
 ---
-import { getCollection, render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { HOME, UI, type Alternates, type Lang } from '../i18n';
 
-export async function getStaticPaths() {
-  const projects = await getCollection('proyectos', ({ data }) => !data.draft);
-  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+interface Props {
+  lang: Lang;
+  project: CollectionEntry<'proyectos'>;
+  alternates?: Alternates;
 }
 
-const { project } = Astro.props;
+const { lang, project, alternates } = Astro.props;
+const t = UI[lang];
 const { title, description, tech, status, date, repo, demo } = project.data;
 const { Content } = await render(project);
-const raw = date.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+const raw = date.toLocaleDateString(t.dateLocale, { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const fecha = raw.charAt(0).toUpperCase() + raw.slice(1);
 ---
 
-<Base title={title} description={description}>
+<Base lang={lang} alternates={alternates} title={title} description={description}>
   <article class="container project">
-    <a class="back" href="/#proyectos">← Volver a proyectos</a>
+    <a class="back" href={`${HOME[lang]}#projects`}>← {t.back}</a>
 
     <header>
       <p class="meta muted">
-        <time datetime={date.toISOString()}>{fecha}</time> · {status}
+        <time datetime={date.toISOString()}>{fecha}</time> · {t.status[status]}
       </p>
       <h1>{title}</h1>
       <p class="lead muted">{description}</p>
-      <ul class="tags">{tech.map((t) => <li class="tag">{t}</li>)}</ul>
+      <ul class="tags">{tech.map((name) => <li class="tag">{name}</li>)}</ul>
       {(demo || repo) && (
         <div class="actions">
-          {demo && <a class="btn btn-primary" href={demo} target="_blank" rel="noopener">Ver demo</a>}
-          {repo && <a class="btn" href={repo} target="_blank" rel="noopener">Ver código</a>}
+          {demo && <a class="btn btn-primary" href={demo} target="_blank" rel="noopener">{t.viewDemo}</a>}
+          {repo && <a class="btn" href={repo} target="_blank" rel="noopener">{t.viewCode}</a>}
         </div>
       )}
     </header>

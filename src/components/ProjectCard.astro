@@ -1,25 +1,29 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { UI, projectUrl, type Lang } from '../i18n';
 
 interface Props {
+  lang: Lang;
   project: CollectionEntry<'proyectos'>;
 }
 
-const { project } = Astro.props;
+const { lang, project } = Astro.props;
+const t = UI[lang];
+const href = projectUrl(lang, project.id);
 const { title, description, tech, status, repo, demo } = project.data;
 ---
 
 <article class="card">
   <div class="top">
-    <h3><a href={`/proyectos/${project.id}/`}>{title}</a></h3>
-    {status === 'En desarrollo' && <span class="status">En desarrollo</span>}
+    <h3><a href={href}>{title}</a></h3>
+    {status === 'in-progress' && <span class="status">{t.status[status]}</span>}
   </div>
   <p class="muted">{description}</p>
-  <ul class="tags">{tech.map((t) => <li class="tag">{t}</li>)}</ul>
+  <ul class="tags">{tech.map((name) => <li class="tag">{name}</li>)}</ul>
   <div class="links">
-    <a href={`/proyectos/${project.id}/`}>Ver detalles →</a>
-    {demo && <a href={demo} target="_blank" rel="noopener">Demo</a>}
-    {repo && <a href={repo} target="_blank" rel="noopener">Código</a>}
+    <a href={href}>{t.details} →</a>
+    {demo && <a href={demo} target="_blank" rel="noopener">{t.demo}</a>}
+    {repo && <a href={repo} target="_blank" rel="noopener">{t.code}</a>}
   </div>
 </article>
 

@@ -3,32 +3,44 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config';
+import { UI, type Alternates, type Lang } from '../i18n';
 
 interface Props {
+  lang: Lang;
+  /** Dirección de esta misma página en cada idioma, si está traducida. */
+  alternates?: Alternates;
   title?: string;
   description?: string;
 }
 
-const { title, description = SITE.description } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.role}`;
+const { lang, alternates, title, description = SITE.description[lang] } = Astro.props;
+const t = UI[lang];
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.role[lang]}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang={SITE.lang}>
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates && (
+      <>
+        <link rel="alternate" hreflang="en" href={new URL(alternates.en, Astro.site)} />
+        <link rel="alternate" hreflang="es" href={new URL(alternates.es, Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, Astro.site)} />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Previsualización al compartir el enlace (LinkedIn, WhatsApp, X…) -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={t.ogLocale} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -45,9 +57,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </script>
   </head>
   <body>
-    <a class="sr-only" href="#contenido">Saltar al contenido</a>
-    <Header />
-    <main id="contenido">
+    <a class="sr-only" href="#content">{t.skip}</a>
+    <Header lang={lang} alternates={alternates} />
+    <main id="content">
       <slot />
     </main>
     <Footer />

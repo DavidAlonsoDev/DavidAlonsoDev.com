@@ -13,7 +13,7 @@ En `src/config.ts` cambia los `TODO`:
 - Revisa los textos de `HERO` y `ABOUT` y la lista `SKILLS`: deja solo lo que de verdad sepas usar.
 - Opcional: añade tu CV en `public/` (por ejemplo `public/cv-david-alonso.pdf`) y pon `cv: '/cv-david-alonso.pdf'`.
 
-En `src/content/proyectos/portfolio.md`, cuando subas el repositorio, descomenta la línea `repo:` con su URL.
+En `src/content/proyectos/en/portfolio.md` y `es/portfolio.md`, cuando subas el repositorio, descomenta la línea `repo:` con su URL.
 
 Comprueba que todo funciona en local:
 
