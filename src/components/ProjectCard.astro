@@ -1,0 +1,50 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'proyectos'>;
+}
+
+const { project } = Astro.props;
+const { title, description, tech, status, repo, demo } = project.data;
+---
+
+<article class="card">
+  <div class="top">
+    <h3><a href={`/proyectos/${project.id}/`}>{title}</a></h3>
+    {status === 'En desarrollo' && <span class="status">En desarrollo</span>}
+  </div>
+  <p class="muted">{description}</p>
+  <ul class="tags">{tech.map((t) => <li class="tag">{t}</li>)}</ul>
+  <div class="links">
+    <a href={`/proyectos/${project.id}/`}>Ver detalles →</a>
+    {demo && <a href={demo} target="_blank" rel="noopener">Demo</a>}
+    {repo && <a href={repo} target="_blank" rel="noopener">Código</a>}
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+  h3 { font-size: 1.2rem; margin: 0; }
+  h3 a { color: var(--text); }
+  p { margin: 0; font-size: 0.98rem; }
+  .status {
+    font-size: 0.75rem; font-weight: 600;
+    padding: 0.2rem 0.55rem; border-radius: 999px;
+    background: var(--bg-soft); color: var(--text-muted); border: 1px solid var(--border); white-space: nowrap;
+  }
+  .links { display: flex; gap: 1.1rem; margin-top: auto; font-size: 0.93rem; font-weight: 600; }
+</style>

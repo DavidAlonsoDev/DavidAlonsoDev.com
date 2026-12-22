@@ -1,0 +1,24 @@
+---
+import { SITE, CONTACT } from '../config';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container inner">
+    <p>© {year} {SITE.name}</p>
+    <ul>
+      <li><a href={CONTACT.github} rel="me noopener" target="_blank">GitHub</a></li>
+      <li><a href={CONTACT.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li>
+      <li><a href={`mailto:${CONTACT.email}`}>Email</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--border); padding-block: 2rem; font-size: 0.92rem; color: var(--text-muted); }
+  .inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  p { margin: 0; }
+  ul { display: flex; gap: 1.2rem; list-style: none; margin: 0; padding: 0; }
+  a { color: var(--text-muted); }
+  a:hover { color: var(--accent-text); }
+</style>

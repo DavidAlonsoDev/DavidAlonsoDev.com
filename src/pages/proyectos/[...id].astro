@@ -1,0 +1,58 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('proyectos', ({ data }) => !data.draft);
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, description, tech, status, date, repo, demo } = project.data;
+const { Content } = await render(project);
+const raw = date.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+const fecha = raw.charAt(0).toUpperCase() + raw.slice(1);
+---
+
+<Base title={title} description={description}>
+  <article class="container project">
+    <a class="back" href="/#proyectos">← Volver a proyectos</a>
+
+    <header>
+      <p class="meta muted">
+        <time datetime={date.toISOString()}>{fecha}</time> · {status}
+      </p>
+      <h1>{title}</h1>
+      <p class="lead muted">{description}</p>
+      <ul class="tags">{tech.map((t) => <li class="tag">{t}</li>)}</ul>
+      {(demo || repo) && (
+        <div class="actions">
+          {demo && <a class="btn btn-primary" href={demo} target="_blank" rel="noopener">Ver demo</a>}
+          {repo && <a class="btn" href={repo} target="_blank" rel="noopener">Ver código</a>}
+        </div>
+      )}
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .project { max-width: 760px; padding-block: 3rem 5rem; }
+  .back { display: inline-block; margin-bottom: 2rem; font-weight: 600; font-size: 0.95rem; }
+  header { margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+  .meta { font-size: 0.9rem; margin-bottom: 0.5rem; }
+  h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+  .lead { font-size: 1.15rem; }
+  .actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+
+  .prose :global(h2) { font-size: 1.45rem; margin-top: 2.2rem; }
+  .prose :global(h3) { font-size: 1.15rem; margin-top: 1.6rem; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.3rem; margin: 0 0 1em; }
+  .prose :global(li) { margin-bottom: 0.35em; }
+  .prose :global(img) { border-radius: var(--radius); border: 1px solid var(--border); margin-block: 1.5rem; }
+  .prose :global(pre) { padding: 1rem 1.2rem; border-radius: var(--radius); overflow-x: auto; font-size: 0.9rem; }
+  .prose :global(pre code) { background: none; border: 0; padding: 0; }
+</style>
