@@ -1,2 +1,4 @@
-# Direcciones anteriores a la versión en dos idiomas
-/proyectos/* /es/proyectos/:splat 301
+# Dirección del proyecto anterior a la versión en dos idiomas.
+# No usar /proyectos/*: taparía las capturas guardadas en public/proyectos/.
+/proyectos/portfolio /es/proyectos/portfolio/ 301
+/proyectos/portfolio/ /es/proyectos/portfolio/ 301

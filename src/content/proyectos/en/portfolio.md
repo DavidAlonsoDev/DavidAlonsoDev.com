@@ -20,7 +20,3 @@ I wanted a website of my own to bring my projects together, one that loads very 
 - **Light and dark mode**, which remembers the visitor's preference.
 - **Responsive** and accessible design (keyboard navigation, contrast, semantic links).
 - **Continuous deployment** on Cloudflare Workers: every `git push` publishes a new version.
-
-## What I've learned
-
-<!-- Fill in this section when you finish: what was hardest, what you would do differently… -->

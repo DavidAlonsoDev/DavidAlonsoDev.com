@@ -20,7 +20,3 @@ Quería una web propia donde reunir mis proyectos, que cargase muy rápido y que
 - **Modo claro y oscuro**, que recuerda la preferencia del visitante.
 - Diseño **responsive** y accesible (navegación por teclado, contraste, enlaces semánticos).
 - **Despliegue continuo** en Cloudflare Workers: cada `git push` publica una nueva versión.
-
-## Qué he aprendido
-
-<!-- Rellena esta sección cuando termines: qué fue lo más difícil, qué harías distinto… -->
